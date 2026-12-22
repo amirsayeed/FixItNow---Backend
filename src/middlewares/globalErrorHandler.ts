@@ -20,7 +20,7 @@ export const globalErrorHandler = (
     return res.status(err.statusCode).json({
       success: false,
       message: err.message,
-      errorDetails: null,
+      errorDetails: err.errorDetails,
     });
   }
 
