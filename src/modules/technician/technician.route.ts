@@ -1,0 +1,13 @@
+import { Router } from "express";
+import { technicianController } from "./technician.controller.js";
+import { authenticate } from "../../middlewares/auth.middleware.js";
+import { authorize } from "../../middlewares/role.middleware.js";
+
+const router = Router();
+
+// Every route in this file is technician-only
+router.use(authenticate, authorize("TECHNICIAN"));
+
+router.put("/profile", technicianController.updateProfile);
+
+export const technicianRoutes = router;
