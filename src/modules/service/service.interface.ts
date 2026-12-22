@@ -1,0 +1,6 @@
+export interface CreateServiceInput {
+    categoryId: string;
+    title: string;
+    description?: string;
+    price: number;
+  }
