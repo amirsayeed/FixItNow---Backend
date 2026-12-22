@@ -73,7 +73,22 @@ const login = async (req: Request, res: Response, next: NextFunction) => {
     }
 };
 
+const me = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const user = await authService.getCurrentUser(req.user!.id);
+
+    res.status(200).json({
+      success: true,
+      message: "Current user fetched successfully",
+      data: user,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 export const authController = {
   register,
-  login
+  login,
+  me
 };
