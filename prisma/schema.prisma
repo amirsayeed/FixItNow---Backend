@@ -1,0 +1,146 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  CUSTOMER
+  TECHNICIAN
+  ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  BANNED
+}
+
+enum BookingStatus {
+  REQUESTED
+  ACCEPTED
+  DECLINED
+  PAID
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+}
+
+enum PaymentProvider {
+  SSLCOMMERZ
+}
+
+model User {
+  id           String             @id @default(uuid())
+  name         String
+  email        String             @unique
+  passwordHash String
+  role         Role
+  status       UserStatus         @default(ACTIVE)
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+  technician   TechnicianProfile?
+  bookings     Booking[]          @relation("CustomerBookings")
+  reviews      Review[]           @relation("CustomerReviews")
+}
+
+model TechnicianProfile {
+  id              String         @id @default(uuid())
+  userId          String         @unique
+  bio             String?
+  experienceYears Int            @default(0)
+  location        String?
+  averageRating   Float          @default(0)
+  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  services        Service[]
+  availabilities  Availability[]
+  bookings        Booking[]      @relation("TechnicianBookings")
+  reviews         Review[]       @relation("TechnicianReviews")
+}
+
+model Category {
+  id       String    @id @default(uuid())
+  name     String    @unique
+  slug     String    @unique
+  isActive Boolean   @default(true)
+  services Service[]
+}
+
+model Service {
+  id           String            @id @default(uuid())
+  technicianId String
+  categoryId   String
+  title        String
+  description  String?
+  price        Decimal           @db.Decimal(10, 2)
+  technician   TechnicianProfile @relation(fields: [technicianId], references: [id], onDelete: Cascade)
+  category     Category          @relation(fields: [categoryId], references: [id])
+  bookings     Booking[]
+}
+
+model Availability {
+  id           String            @id @default(uuid())
+  technicianId String
+  startTime    DateTime
+  endTime      DateTime
+  isBooked     Boolean           @default(false)
+  technician   TechnicianProfile @relation(fields: [technicianId], references: [id], onDelete: Cascade)
+  booking      Booking?
+}
+
+model Booking {
+  id             String            @id @default(uuid())
+  customerId     String
+  technicianId   String
+  serviceId      String
+  availabilityId String            @unique
+  status         BookingStatus     @default(REQUESTED)
+  address        String
+  cancelledAt    DateTime?
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+  customer       User              @relation("CustomerBookings", fields: [customerId], references: [id])
+  technician     TechnicianProfile @relation("TechnicianBookings", fields: [technicianId], references: [id])
+  service        Service           @relation(fields: [serviceId], references: [id])
+  availability   Availability      @relation(fields: [availabilityId], references: [id])
+  payments       Payment[]
+  review         Review?
+}
+
+model Payment {
+  id            String          @id @default(uuid())
+  transactionId String          @unique
+  bookingId     String
+  amount        Decimal         @db.Decimal(10, 2)
+  provider      PaymentProvider @default(SSLCOMMERZ)
+  status        PaymentStatus   @default(PENDING)
+  paidAt        DateTime?
+  createdAt     DateTime        @default(now())
+  booking       Booking         @relation(fields: [bookingId], references: [id])
+}
+
+model Review {
+  id           String            @id @default(uuid())
+  bookingId    String            @unique
+  customerId   String
+  technicianId String
+  rating       Int
+  comment      String?
+  createdAt    DateTime          @default(now())
+  booking      Booking           @relation(fields: [bookingId], references: [id])
+  customer     User              @relation("CustomerReviews", fields: [customerId], references: [id])
+  technician   TechnicianProfile @relation("TechnicianReviews", fields: [technicianId], references: [id])
+}
