@@ -3,6 +3,7 @@ import { technicianController } from "./technician.controller.js";
 import { authenticate } from "../../middlewares/auth.middleware.js";
 import { authorize } from "../../middlewares/role.middleware.js";
 import { serviceController } from "../service/service.controller.js";
+import { availabilityController } from "../availability/availability.controller.js";
 
 const router = Router();
 
@@ -12,5 +13,7 @@ router.use(authenticate, authorize("TECHNICIAN"));
 router.put("/profile", technicianController.updateProfile);
 router.post("/services", serviceController.createService);
 router.get("/services", serviceController.listOwnServices);
+router.post("/availability", availabilityController.createSlot);
+router.get("/availability", availabilityController.listOwnSlots);
 
 export const technicianRoutes = router;

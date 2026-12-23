@@ -4,6 +4,7 @@ import { globalErrorHandler } from "./middlewares/globalErrorHandler.js";
 import { authRoutes } from "./modules/auth/auth.route.js";
 import { technicianRoutes } from "./modules/technician/technician.route.js";
 import { adminCategoryRoutes } from "./modules/category/category.route.js";
+import { publicRoutes } from "./modules/public/public.route.js";
 
 const app = express();
 
@@ -18,6 +19,8 @@ app.use("/api/auth", authRoutes);
 // Technician 
 app.use("/api/technician", technicianRoutes);
 app.use("/api/admin/categories", adminCategoryRoutes);
+app.use("/api", publicRoutes);
+
 
 app.use(notFound);
 app.use(globalErrorHandler);
