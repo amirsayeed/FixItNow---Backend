@@ -5,6 +5,7 @@ import { authRoutes } from "./modules/auth/auth.route.js";
 import { technicianRoutes } from "./modules/technician/technician.route.js";
 import { adminCategoryRoutes } from "./modules/category/category.route.js";
 import { publicRoutes } from "./modules/public/public.route.js";
+import { bookingRoutes } from "./modules/booking/booking.route.js";
 
 const app = express();
 
@@ -20,7 +21,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/technician", technicianRoutes);
 app.use("/api/admin/categories", adminCategoryRoutes);
 app.use("/api", publicRoutes);
-
+app.use("/api/bookings", bookingRoutes);
 
 app.use(notFound);
 app.use(globalErrorHandler);
