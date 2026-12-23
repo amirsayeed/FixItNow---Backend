@@ -40,6 +40,47 @@ const updateProfile = async (req: Request, res: Response, next: NextFunction) =>
   }
 };
 
+const listBookings = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const bookings = await technicianService.listBookings(req.user!.id);
+
+    res.status(200).json({
+      success: true,
+      message: "Bookings fetched successfully",
+      data: bookings,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+const updateBookingStatus = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const { status } = req.body ?? {};
+    const allowedActions = ["ACCEPTED", "DECLINED", "IN_PROGRESS", "COMPLETED"];
+
+    if (typeof status !== "string" || !allowedActions.includes(status)) {
+      throwIfInvalid({ status: "Status must be ACCEPTED, DECLINED, IN_PROGRESS, or COMPLETED" });
+    }
+
+    const booking = await technicianService.updateBookingStatus(
+      req.user!.id,
+      req.params.id as string,
+      status as "ACCEPTED" | "DECLINED" | "IN_PROGRESS" | "COMPLETED",
+    );
+
+    res.status(200).json({
+      success: true,
+      message: "Booking status updated successfully",
+      data: booking,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 export const technicianController = {
   updateProfile,
+  listBookings,
+  updateBookingStatus,
 };

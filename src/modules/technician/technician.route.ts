@@ -15,5 +15,7 @@ router.post("/services", serviceController.createService);
 router.get("/services", serviceController.listOwnServices);
 router.post("/availability", availabilityController.createSlot);
 router.get("/availability", availabilityController.listOwnSlots);
+router.get("/bookings", technicianController.listBookings);
+router.patch("/bookings/:id", technicianController.updateBookingStatus);
 
 export const technicianRoutes = router;
