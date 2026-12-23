@@ -11,5 +11,6 @@ router.use(authenticate, authorize("CUSTOMER"));
 router.post("/", bookingController.createBooking);
 router.get("/", bookingController.listBookings);
 router.get("/:id", bookingController.getBooking);
+router.patch("/:id/cancel", bookingController.cancelBooking);
 
 export const bookingRoutes = router;

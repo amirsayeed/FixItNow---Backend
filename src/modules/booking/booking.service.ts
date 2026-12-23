@@ -7,6 +7,8 @@ interface CreateBookingInput {
   address: string;
 }
 
+const cancellableStatuses = ["REQUESTED", "ACCEPTED", "PAID"];
+
 const createBooking = async (customerId: string, input: CreateBookingInput) => {
   const service = await prisma.service.findUnique({
     where: { id: input.serviceId },
@@ -110,8 +112,40 @@ const getBooking = async (customerId: string, bookingId: string) => {
   return booking;
 };
 
+const cancelBooking = async (customerId: string, bookingId: string) => {
+  const booking = await prisma.booking.findFirst({
+    where: { id: bookingId, customerId },
+    select: { id: true, status: true, availabilityId: true },
+  });
+
+  if (!booking) {
+    throw new AppError(404, "Booking not found");
+  }
+
+  if (!cancellableStatuses.includes(booking.status)) {
+    throw new AppError(400, `Booking cannot be cancelled once it is ${booking.status}`);
+  }
+
+  return prisma.$transaction(async (tx) => {
+    const updated = await tx.booking.update({
+      where: { id: bookingId },
+      data: { status: "CANCELLED", cancelledAt: new Date() },
+      select: { id: true, status: true, cancelledAt: true },
+    });
+
+    // Free the slot so another customer can book it
+    await tx.availability.update({
+      where: { id: booking.availabilityId },
+      data: { isBooked: false },
+    });
+
+    return updated;
+  });
+};
+
 export const bookingService = {
   createBooking,
   listBookings,
   getBooking,
+  cancelBooking,
 };
