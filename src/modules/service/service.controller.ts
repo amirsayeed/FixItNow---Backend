@@ -61,7 +61,66 @@ const listOwnServices = async (req: Request, res: Response, next: NextFunction) 
   }
 };
 
+const updateService = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const { categoryId, title, description, price } = req.body ?? {};
+    const errors: FieldErrors = {};
+
+    if (categoryId !== undefined && !isNonEmptyString(categoryId)) {
+      errors.categoryId = "Category ID must be a non-empty string";
+    }
+
+    if (title !== undefined && !isNonEmptyString(title)) {
+      errors.title = "Title cannot be empty";
+    }
+
+    if (description !== undefined && typeof description !== "string") {
+      errors.description = "Description must be a string";
+    }
+
+    if (
+      price !== undefined &&
+      (typeof price !== "number" || !Number.isFinite(price) || price <= 0)
+    ) {
+      errors.price = "Price must be a number greater than 0";
+    }
+
+    throwIfInvalid(errors);
+
+    const service = await serviceService.updateService(req.user!.id, req.params.id as string, {
+      categoryId,
+      title,
+      description,
+      price,
+    });
+
+    res.status(200).json({
+      success: true,
+      message: "Service updated successfully",
+      data: service,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+const deleteService = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    await serviceService.deleteService(req.user!.id, req.params.id as string);
+
+    res.status(200).json({
+      success: true,
+      message: "Service deleted successfully",
+      data: null,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 export const serviceController = {
   createService,
   listOwnServices,
+  updateService,
+  deleteService,
 };

@@ -11,10 +11,15 @@ const router = Router();
 router.use(authenticate, authorize("TECHNICIAN"));
 
 router.put("/profile", technicianController.updateProfile);
+
 router.post("/services", serviceController.createService);
 router.get("/services", serviceController.listOwnServices);
+router.patch("/services/:id", serviceController.updateService);
+router.delete("/services/:id", serviceController.deleteService);
+
 router.post("/availability", availabilityController.createSlot);
 router.get("/availability", availabilityController.listOwnSlots);
+
 router.get("/bookings", technicianController.listBookings);
 router.patch("/bookings/:id", technicianController.updateBookingStatus);
 
