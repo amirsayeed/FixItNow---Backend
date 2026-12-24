@@ -10,5 +10,6 @@ router.use(authenticate, authorize("ADMIN"));
 
 router.post("/", categoryController.createCategory);
 router.get("/", categoryController.listCategories);
+router.patch("/:id", categoryController.updateCategory);
 
 export const adminCategoryRoutes = router;
