@@ -7,6 +7,7 @@ import { adminCategoryRoutes } from "./modules/category/category.route.js";
 import { publicRoutes } from "./modules/public/public.route.js";
 import { bookingRoutes } from "./modules/booking/booking.route.js";
 import { reviewRoutes } from "./modules/review/review.route.js";
+import { adminRoutes } from "./modules/admin/admin.route.js";
 
 const app = express();
 
@@ -26,6 +27,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/technician", technicianRoutes);
 
 // Admin
+app.use("/api/admin", adminRoutes);
 app.use("/api/admin/categories", adminCategoryRoutes);
 
 // Booking & Review
