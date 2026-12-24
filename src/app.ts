@@ -8,6 +8,7 @@ import { publicRoutes } from "./modules/public/public.route.js";
 import { bookingRoutes } from "./modules/booking/booking.route.js";
 import { reviewRoutes } from "./modules/review/review.route.js";
 import { adminRoutes } from "./modules/admin/admin.route.js";
+import { customerRoutes } from "./modules/customer/customer.route.js";
 
 const app = express();
 
@@ -22,6 +23,9 @@ app.use("/api", publicRoutes);
 
 // Authentication
 app.use("/api/auth", authRoutes);
+
+// Customer
+app.use("/api/customer", customerRoutes);
 
 // Technician 
 app.use("/api/technician", technicianRoutes);
