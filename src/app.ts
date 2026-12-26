@@ -9,10 +9,12 @@ import { bookingRoutes } from "./modules/booking/booking.route.js";
 import { reviewRoutes } from "./modules/review/review.route.js";
 import { adminRoutes } from "./modules/admin/admin.route.js";
 import { customerRoutes } from "./modules/customer/customer.route.js";
+import { paymentRoutes } from "./modules/payment/payment.route.js";
 
 const app = express();
 
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
 app.get("/", (_req, res) => {
   res.json({ success: true, message: "FixItNow API is running" });
@@ -37,6 +39,9 @@ app.use("/api/admin/categories", adminCategoryRoutes);
 // Booking & Review
 app.use("/api/bookings", bookingRoutes);
 app.use("/api/reviews", reviewRoutes);
+
+// Payment
+app.use("/api/payments", paymentRoutes);
 
 app.use(notFound);
 app.use(globalErrorHandler);
