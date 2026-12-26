@@ -181,8 +181,49 @@ const handleFailure = async (transactionId: string) => {
   return { transactionId, status: "FAILED" };
 };
 
+
+const paymentSelect = {
+  id: true,
+  transactionId: true,
+  amount: true,
+  provider: true,
+  status: true,
+  paidAt: true,
+  createdAt: true,
+  booking: {
+    select: {
+      id: true,
+      status: true,
+      service: { select: { id: true, title: true } },
+    },
+  },
+};
+
+const listPayments = async (customerId: string) => {
+  return prisma.payment.findMany({
+    where: { booking: { customerId } },
+    select: paymentSelect,
+    orderBy: { createdAt: "desc" },
+  });
+};
+
+const getPayment = async (customerId: string, paymentId: string) => {
+  const payment = await prisma.payment.findFirst({
+    where: { id: paymentId, booking: { customerId } },
+    select: paymentSelect,
+  });
+
+  if (!payment) {
+    throw new AppError(404, "Payment not found");
+  }
+
+  return payment;
+};
+
 export const paymentService = {
   createPayment,
   handleSuccess,
   handleFailure,
+  listPayments,
+  getPayment,
 };

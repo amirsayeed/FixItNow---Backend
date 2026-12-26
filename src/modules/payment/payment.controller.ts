@@ -98,10 +98,40 @@ const ipn = async (req: Request, res: Response, next: NextFunction) => {
   }
 };
 
+const listPayments = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const payments = await paymentService.listPayments(req.user!.id);
+
+    res.status(200).json({
+      success: true,
+      message: "Payments fetched successfully",
+      data: payments,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+const getPayment = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const payment = await paymentService.getPayment(req.user!.id, req.params.id as string);
+
+    res.status(200).json({
+      success: true,
+      message: "Payment fetched successfully",
+      data: payment,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 export const paymentController = {
   createPayment,
   success,
   fail,
   cancel,
   ipn,
+  listPayments,
+  getPayment,
 };
