@@ -1,0 +1,859 @@
+{
+  "info": {
+    "_postman_id": "aebf9ff5-ede6-4765-afc4-4c5b82a61df1",
+    "name": "Assignment-4",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "47283966",
+    "_collection_link": "https://go.postman.co/collection/47283966-aebf9ff5-ede6-4765-afc4-4c5b82a61df1?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "FixItNow-Backend",
+      "item": [
+        {
+          "name": "Auth",
+          "item": [
+            {
+              "name": "Register",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"name\": \"Customer1\",\r\n  \"email\": \"customer1@fixitnow.com\",\r\n  \"password\": \"secret123\",\r\n  \"role\": \"CUSTOMER\"\r\n}\r\n\r\n// {\r\n//   \"name\": \"Admin\",\r\n//   \"email\": \"admin@fixitnow.com\",\r\n//   \"password\": \"admin123\",\r\n//   \"role\": \"CUSTOMER\"\r\n// }\r\n\r\n// {\r\n//   \"name\": \"Technician\",\r\n//   \"email\": \"technician1@fixitnow.com\",\r\n//   \"password\": \"tech123\",\r\n//   \"role\": \"TECHNICIAN\"\r\n// }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/register",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "register"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Login",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "// {\r\n//     \"email\": \"customer1@fixitnow.com\",\r\n//     \"password\": \"secret123\"\r\n// }\r\n\r\n// {\r\n//   \"email\": \"customer2@fixitnow.com\",\r\n//   \"password\": \"secret123\"\r\n// }\r\n\r\n{\r\n  \"email\": \"technician1@fixitnow.com\",\r\n  \"password\": \"tech123\"\r\n}\r\n\r\n// {\r\n//   \"email\": \"admin@fixitnow.com\",\r\n//   \"password\": \"admin123\"\r\n// }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Current User",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJiOWRhOWE4ZS05NWE5LTQ4ZjYtODI4OC01NDIzYzk0M2I1Y2UiLCJyb2xlIjoiQ1VTVE9NRVIiLCJpYXQiOjE3OTc5MzEyMzQsImV4cCI6MTc5ODUzNjAzNH0.-glTOFcYPk0kfCogpoXxvYmXqBU4_QZIFbGJRIkvKMQ",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"email\": \"customer1@fixitnow.com\",\r\n  \"password\": \"secret123\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/me",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "me"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Technician",
+          "item": [
+            {
+              "name": "Services",
+              "item": [
+                {
+                  "name": "Create Service",
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIzMWYzZDkyYi03YjdhLTQxNGUtYmVkMi1mM2U3MDY5YmY1NTQiLCJyb2xlIjoiVEVDSE5JQ0lBTiIsImlhdCI6MTc5NzkzNzAwNiwiZXhwIjoxNzk4NTQxODA2fQ.iN5iS_I04P0cGbfPC8eIJHe2GlEh9fhZzo4KiBll_NU",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"categoryId\": \"aac521b4-9760-4c29-b429-88473a8d7c17\",\r\n  \"title\": \"Pipe leak repair\",\r\n  \"description\": \"Fixing leaks in kitchen and bathroom pipes\",\r\n  \"price\": 800\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "text"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/api/technician/services",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "technician",
+                        "services"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "List Own Services",
+                  "request": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": ""
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Update Service By Id",
+                  "request": {
+                    "method": "PATCH",
+                    "header": [],
+                    "url": {
+                      "raw": ""
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Delete Service by Id",
+                  "request": {
+                    "method": "DELETE",
+                    "header": [],
+                    "url": {
+                      "raw": ""
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "Availability",
+              "item": [
+                {
+                  "name": "Create Availability Slot",
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIzMWYzZDkyYi03YjdhLTQxNGUtYmVkMi1mM2U3MDY5YmY1NTQiLCJyb2xlIjoiVEVDSE5JQ0lBTiIsImlhdCI6MTc5ODAwODM5NiwiZXhwIjoxNzk4NjEzMTk2fQ.A2R5J-GloEo-HkK0X_KFI3m0erV6-L64G4-e631U7tc",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "// {\r\n//   \"startTime\": \"2027-01-10T09:00:00.000Z\",\r\n//   \"endTime\": \"2027-01-10T11:00:00.000Z\"\r\n// }\r\n\r\n{\r\n  \"startTime\": \"2027-01-11T09:00:00.000Z\",\r\n  \"endTime\": \"2027-01-11T11:00:00.000Z\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/api/technician/availability",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "technician",
+                        "availability"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "List Own Availability",
+                  "request": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": ""
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "Update Profile",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIzMWYzZDkyYi03YjdhLTQxNGUtYmVkMi1mM2U3MDY5YmY1NTQiLCJyb2xlIjoiVEVDSE5JQ0lBTiIsImlhdCI6MTc5NzkzNjU5MywiZXhwIjoxNzk4NTQxMzkzfQ.KNQxffwgnNi5kudJ_OmaiNjboRJEYKm55wcNkoaAZQ4",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"bio\": \"Certified plumber with 7 years of experience.\",\r\n  \"experienceYears\": 7,\r\n  \"location\": \"Chattogram\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/technician/profile",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "technician",
+                    "profile"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update Booking Status",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIzMWYzZDkyYi03YjdhLTQxNGUtYmVkMi1mM2U3MDY5YmY1NTQiLCJyb2xlIjoiVEVDSE5JQ0lBTiIsImlhdCI6MTc5ODAwNDkzMSwiZXhwIjoxNzk4NjA5NzMxfQ.dB8yK01chefbNXuLzxQ4mtIoFtlDArjYOw06kINLRBk",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \"status\": \"ACCEPTED\" }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/technician/bookings/cc1d9fcd-898a-4313-b617-8f5d914ccf8e",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "technician",
+                    "bookings",
+                    "cc1d9fcd-898a-4313-b617-8f5d914ccf8e"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "List Bookings",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": ""
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Admin",
+          "item": [
+            {
+              "name": "Category",
+              "item": [
+                {
+                  "name": "GET Category",
+                  "request": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": ""
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Create Category",
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJmMGE4NGFiOS00OTcxLTQxNDEtYWU4Ni1mZDkxYjY2Nzc5YTkiLCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3OTgxMDE0MjYsImV4cCI6MTc5ODcwNjIyNn0.2Ud1mqUSMZ51lYdc70LqslXzPaqr9Bv5PnE2gc6bPwg",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "// {\r\n//   \"name\": \"Plumbing\"\r\n// }\r\n\r\n{\r\n  \"name\": \"Painting\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://localhost:5000/api/admin/categories",
+                      "protocol": "http",
+                      "host": [
+                        "localhost"
+                      ],
+                      "port": "5000",
+                      "path": [
+                        "api",
+                        "admin",
+                        "categories"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Update Category",
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIzMWYzZDkyYi03YjdhLTQxNGUtYmVkMi1mM2U3MDY5YmY1NTQiLCJyb2xlIjoiVEVDSE5JQ0lBTiIsImlhdCI6MTc5ODEwNDMxNSwiZXhwIjoxNzk4NzA5MTE1fQ.yZoi2UWGWX4-kA9vAkIFl8t0j23TpdKdTXBsd0hPv60",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "PATCH",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{ \"isActive\": true }",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/api/admin/categories/aac521b4-9760-4c29-b429-88473a8d7c17",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "admin",
+                        "categories",
+                        "aac521b4-9760-4c29-b429-88473a8d7c17"
+                      ]
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "Users",
+              "item": [
+                {
+                  "name": "Get All Users",
+                  "request": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": ""
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "User Status",
+                  "request": {
+                    "auth": {
+                      "type": "bearer"
+                    },
+                    "method": "PATCH",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/api/admin/users/b9da9a8e-95a9-48f6-8288-5423c943b5ce",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "admin",
+                        "users",
+                        "b9da9a8e-95a9-48f6-8288-5423c943b5ce"
+                      ]
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "List all bookings",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": ""
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Public",
+          "item": [
+            {
+              "name": "Get Categories",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/categories",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "categories"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Search Services",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": ""
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "List Technicians",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": ""
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get Technician Details",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": ""
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get Services (Invalid minPrice)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/services?minPrice=abc",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "services"
+                  ],
+                  "query": [
+                    {
+                      "key": "minPrice",
+                      "value": "abc"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Booking",
+          "item": [
+            {
+              "name": "Create Booking",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJiOWRhOWE4ZS05NWE5LTQ4ZjYtODI4OC01NDIzYzk0M2I1Y2UiLCJyb2xlIjoiQ1VTVE9NRVIiLCJpYXQiOjE3OTgwMDIwOTIsImV4cCI6MTc5ODYwNjg5Mn0.MSmMdD4arBM3Lp4aPeDckhA5o0uXg26QRZ2A7GHTOyo",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"serviceId\": \"e460097f-a673-4c9a-95e5-a5529470d00d\",\r\n  \"availabilityId\": \"5b8915dd-59ff-4c12-8573-6b08c8d5ee93\",\r\n  \"address\": \"House 12, Road 5, Chattogram\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/bookings",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "bookings"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get All Bookings",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJiOWRhOWE4ZS05NWE5LTQ4ZjYtODI4OC01NDIzYzk0M2I1Y2UiLCJyb2xlIjoiQ1VTVE9NRVIiLCJpYXQiOjE3OTgwMDMwNjAsImV4cCI6MTc5ODYwNzg2MH0.4oKbFMZJz-B9au-gtgdHB6cbFtkQYn0t2885G4g8H30",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/bookings",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "bookings"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get Booking by Id",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": ""
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Cancel Booking",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": ""
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Reviews",
+          "item": [
+            {
+              "name": "Create Review",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI3NDNhMTc3MC1iMjFhLTQ5YWYtYWRlMS02MmIyNzAwMmNhMzYiLCJyb2xlIjoiQ1VTVE9NRVIiLCJpYXQiOjE3OTgwODkzMDksImV4cCI6MTc5ODY5NDEwOX0.OHLIDCrkpA8-vR7L0-VRLapTFBD5CljqzD692xeoRSo",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"bookingId\": \"c6a4b8f8-0843-4b5d-bdec-ee3697f5409f\",\r\n  \"rating\": 4,\r\n  \"comment\": \"Quick and tidy work\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/reviews",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "reviews"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Customer",
+          "item": [
+            {
+              "name": "Update Profile",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIzMWYzZDkyYi03YjdhLTQxNGUtYmVkMi1mM2U3MDY5YmY1NTQiLCJyb2xlIjoiVEVDSE5JQ0lBTiIsImlhdCI6MTc5ODA5Mjg3OCwiZXhwIjoxNzk4Njk3Njc4fQ.fZrAPFa4DwrDBEPPAGqLqyqy_ErIf-0c_yexT-Bo8ws",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\": \"Sayeed\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/customer/profile",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "customer",
+                    "profile"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Payment",
+          "item": [
+            {
+              "name": "Create Payment",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": ""
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get All Payments",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": ""
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Payment by Id",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": ""
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "json_web_token_0gd6",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_17um",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_1egm",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_15uj",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0tet",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0kuo",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_048k",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0ye9",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_190s",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0vag",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_01of",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0pzj",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0sfm",
+      "secret": true
+    }
+  ]
+}
