@@ -1,3 +1,4 @@
+import "./types/express.js";
 import express from "express";
 import { notFound } from "./middlewares/notFound.js";
 import { globalErrorHandler } from "./middlewares/globalErrorHandler.js";
