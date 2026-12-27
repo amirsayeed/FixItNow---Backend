@@ -4,10 +4,10 @@ A backend API for a home services marketplace. Customers browse services, book q
 
 ## Live API
 
-- Base URL: `https://your-domain.vercel.app`
-- API docs: `https://documenter.getpostman.com/view/xxx`
-- Admin email: `admin@example.com`
-- Admin password: `your-admin-password`
+- Base URL: `https://fixitnow-backend-fawn.vercel.app`
+- API docs: `https://app.swaggerhub.com/apis/befreshplc/assignment-4/1.0.0`
+- Admin email: `admin@fixitnow.com`
+- Admin password: `admin123`
 
 ## Tech Stack
 
@@ -83,8 +83,8 @@ prisma/schema.prisma        Database schema
 ### Installation
 
 ```bash
-git clone https://github.com/<your-username>/fixitnow-backend.git
-cd fixitnow-backend
+git clone https://github.com/amirsayeed/FixItNow---Backend
+cd FixItNow---Backend
 npm install
 cp .env.example .env
 ```
